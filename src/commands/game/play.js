@@ -68,8 +68,12 @@ module.exports = {
         flags: MessageFlags.Ephemeral,
       });
 
-      const filter = (i) => i.user.id === interaction.user.id;
-
+      const filter = (m) => {
+        return (
+          m.author.id === interaction.user.id &&
+          /^-?\d+$/.test(m.content.trim())
+        );
+      };
       try {
         const conf = await prompt.awaitMessageComponent({
           filter,
