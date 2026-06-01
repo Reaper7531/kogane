@@ -68,12 +68,8 @@ module.exports = {
         flags: MessageFlags.Ephemeral,
       });
 
-      const filter = (m) => {
-        return (
-          m.author.id === interaction.user.id &&
-          /^-?\d+$/.test(m.content.trim())
-        );
-      };
+      const filter = (i) => i.user.id === interaction.user.id;
+
       try {
         const conf = await prompt.awaitMessageComponent({
           filter,
@@ -126,7 +122,11 @@ module.exports = {
         `${question.text}`,
     });
 
-    const msgFilter = (m) => m.author.id === interaction.user.id;
+    const msgFilter = (m) => {
+      return (
+        m.author.id === interaction.user.id && /^-?\d+$/.test(m.content.trim())
+      );
+    };
 
     try {
       const collected = await interaction.channel.awaitMessages({
