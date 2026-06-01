@@ -11,9 +11,9 @@ const User = require("../../models/User");
 const { generateQuestion } = require("../../utils/mathGenerator");
 
 const CONFIG = {
-  human: { points: 1, time: 5000, label: "Human" },
-  spirit: { points: 3, time: 10000, label: "Spirit" },
-  sorcerer: { points: 5, time: 15000, label: "Sorcerer" },
+  human: { points: 1, time: 8000, label: "Human" },
+  spirit: { points: 3, time: 12000, label: "Spirit" },
+  sorcerer: { points: 5, time: 16000, label: "Sorcerer" },
 };
 
 module.exports = {
@@ -28,9 +28,9 @@ module.exports = {
         .setDescription("Select your challenge grade")
         .setRequired(true)
         .addChoices(
-          { name: "Human (1 pt | 5s)", value: "human" },
-          { name: "Spirit (3 pts | 10s)", value: "spirit" },
-          { name: "Sorcerer (5 pts | 15s)", value: "sorcerer" },
+          { name: "Human (1 pt | 8s)", value: "human" },
+          { name: "Spirit (3 pts | 12s)", value: "spirit" },
+          { name: "Sorcerer (5 pts | 16s)", value: "sorcerer" },
         ),
     )
     .setDMPermission(true),
